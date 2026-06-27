@@ -1,0 +1,756 @@
+/* ==========================================================================
+   Sweet Scoops - Premium Cozy Pastel CSS Design
+   ========================================================================== */
+
+:root {
+    --bg-cream: #FAF6F0;
+    --parlor-bg: #FFFFFF;
+    --parlor-border: #ECE7E1;
+    --text-cocoa: #4E3E3B;
+    --text-muted: #8F7E7B;
+    
+    /* Soft Cozy Pastel Palette */
+    --pastel-strawberry: #FFD5D5;
+    --pastel-chocolate: #ECCFB3;
+    --pastel-orange: #FFE5D9;
+    --pastel-mint: #D8F3DC;
+    --pastel-blueberry: #E8DBFC;
+    --pastel-blue: #D8ECF8;
+    
+    /* Pastel Glows (Soft, subtle shadows instead of neon glows) */
+    --shadow-strawberry: 0 4px 15px rgba(255, 213, 213, 0.6);
+    --shadow-blue: 0 4px 15px rgba(216, 236, 248, 0.6);
+    --shadow-mint: 0 4px 15px rgba(216, 243, 220, 0.6);
+    
+    /* Clean Shadows */
+    --shadow-soft: 0 8px 24px rgba(78, 62, 59, 0.05), 0 2px 6px rgba(78, 62, 59, 0.02);
+    --shadow-hover: 0 16px 36px rgba(78, 62, 59, 0.09), 0 4px 10px rgba(78, 62, 59, 0.04);
+    
+    /* Fonts */
+    --font-serif: 'Fraunces', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Reset and Core Body */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-cocoa);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 213, 213, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(216, 236, 248, 0.25) 0%, transparent 40%),
+        linear-gradient(#f7f2ea 1px, transparent 1px),
+        linear-gradient(90deg, #f7f2ea 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+}
+
+/* ==========================================================================
+   Cozy Parlor Container
+   ========================================================================== */
+
+.parlor-container {
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--parlor-bg);
+    border: 8px solid #ffffff;
+    border-radius: 36px;
+    box-shadow: 
+        0 20px 50px rgba(78, 62, 59, 0.08),
+        0 4px 12px rgba(78, 62, 59, 0.03);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    border: 1px solid var(--parlor-border);
+    max-height: 96vh;
+}
+
+/* Header & Typography */
+.parlor-header {
+    text-align: center;
+    padding: 12px 0 4px 0;
+    position: relative;
+}
+
+.game-title {
+    font-family: var(--font-serif);
+    font-size: 3.4rem;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--text-cocoa);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    filter: drop-shadow(0 2px 4px rgba(78, 62, 59, 0.05));
+    animation: text-float 4s infinite ease-in-out;
+}
+
+.game-subtitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Main Parlor Layout & Side Panels
+   ========================================================================== */
+
+.parlor-main {
+    display: grid;
+    grid-template-columns: 190px 1fr 190px;
+    gap: 24px;
+    align-items: center;
+}
+
+/* Responsive styling for phone screens (above-the-fold portrait layout) */
+@media (max-width: 850px) {
+    body {
+        padding: 0;
+        background-image: none;
+        background-color: var(--bg-cream);
+        display: flex;
+        align-items: stretch;
+    }
+    
+    .parlor-container {
+        border: none;
+        border-radius: 0;
+        height: 100vh;
+        max-height: 100%;
+        padding: 16px 16px 8px 16px;
+        gap: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .parlor-header {
+        padding: 0;
+    }
+    
+    .game-title {
+        font-size: 2.2rem;
+    }
+    
+    .game-subtitle {
+        font-size: 0.65rem;
+        margin-top: 1px;
+    }
+    
+    .parlor-main {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    /* Stats panel at the top */
+    .side-panel.left-panel {
+        order: 1;
+        flex-direction: row !important;
+        gap: 8px;
+        width: 100%;
+    }
+    
+    .side-panel.left-panel .cozy-card {
+        flex: 1;
+        height: 60px !important;
+        padding: 4px 8px;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(78, 62, 59, 0.03);
+    }
+    
+    .side-panel.left-panel .stat-card .label {
+        font-size: 0.58rem;
+        margin-bottom: 2px;
+    }
+    
+    .side-panel.left-panel .stat-card .value {
+        font-size: 1.25rem;
+    }
+    
+    #combo-multiplier {
+        font-size: 1.35rem;
+    }
+    
+    .combo-wrapper {
+        gap: 2px;
+    }
+    
+    .combo-meter {
+        width: 70%;
+        height: 4px;
+    }
+    
+    /* Board in the center */
+    .board-wrapper {
+        order: 2;
+        width: 100%;
+        max-width: min(100%, 42vh) !important;
+        aspect-ratio: 1;
+        margin: 0 auto;
+        padding: 6px;
+    }
+    
+    .board-frame-glow {
+        border-radius: 18px;
+    }
+    
+    .game-screen {
+        border-radius: 12px;
+    }
+    
+    /* Controls and moves panel at the bottom */
+    .side-panel.right-panel {
+        order: 3;
+        flex-direction: row !important;
+        gap: 8px;
+        width: 100%;
+    }
+    
+    .side-panel.right-panel .cozy-card {
+        flex: 1;
+        height: 60px !important;
+        padding: 4px 8px;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(78, 62, 59, 0.03);
+    }
+    
+    .side-panel.right-panel .stat-card .label {
+        font-size: 0.58rem;
+        margin-bottom: 2px;
+    }
+    
+    .side-panel.right-panel .stat-card .value {
+        font-size: 1.25rem;
+    }
+    
+    .controls-card {
+        flex: 1;
+        flex-direction: row !important;
+        justify-content: space-around;
+        align-items: center;
+        padding: 4px 8px;
+        height: 60px !important;
+        gap: 12px;
+    }
+    
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .icon-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* Footer at the very bottom */
+    .parlor-footer {
+        order: 4;
+        margin-top: 2px;
+        gap: 4px;
+    }
+    
+    .footer-stripes {
+        height: 6px;
+        border-radius: 3px;
+    }
+    
+    .parlor-copyright {
+        font-size: 0.52rem;
+        letter-spacing: 1px;
+    }
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Cozy Cards */
+.cozy-card {
+    background: #ffffff;
+    border: 1px solid var(--parlor-border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.255), box-shadow 0.25s;
+}
+
+.cozy-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-card {
+    height: 110px;
+}
+
+.stat-card .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.stat-card .value {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-cocoa);
+}
+
+#current-score {
+    color: #df8a8a; /* Soft Rose */
+}
+
+#high-score {
+    color: #7b9ebc; /* Soft Blue-grey */
+}
+
+/* Combo Card Sizing */
+#combo-multiplier {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #e09f67; /* Soft Orange */
+    font-family: var(--font-serif);
+}
+
+.combo-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.combo-meter {
+    width: 80%;
+    height: 5px;
+    background: #f3ede6;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.combo-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ecc5b3, #df8a8a);
+    border-radius: 3px;
+    transition: width 0.15s ease-out;
+}
+
+/* Controls Card */
+.controls-card {
+    padding: 14px;
+    flex-direction: row !important;
+    gap: 16px;
+}
+
+.icon-btn {
+    background: #faf6f0;
+    border: 1px solid var(--parlor-border);
+    color: var(--text-cocoa);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    outline: none;
+}
+
+.icon-btn:hover {
+    background: #eef5f0;
+    border-color: #abbcb2;
+    color: #4a5c51;
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 4px 10px rgba(171, 188, 178, 0.3);
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Center Board Screen (Pinterest Cabinets)
+   ========================================================================== */
+
+.board-wrapper {
+    position: relative;
+    border-radius: 24px;
+    padding: 10px;
+    background: #fbf9f6;
+    border: 1px solid var(--parlor-border);
+    box-shadow: inset 0 2px 8px rgba(78, 62, 59, 0.04);
+    width: 100%;
+    max-width: min(460px, 50vh);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.board-frame-glow {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 3px solid #ffffff;
+    border-radius: 24px;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.game-screen {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background-color: #ffffff;
+    border: 1px solid var(--parlor-border);
+}
+
+/* Grid Layout Styling */
+.grid-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Cozy warm grid overlay */
+    background: #ffffff;
+    background-image: 
+        linear-gradient(rgba(78, 62, 59, 0.025) 1px, transparent 1px), 
+        linear-gradient(90deg, rgba(78, 62, 59, 0.025) 1px, transparent 1px);
+    background-size: calc(100% / 6) calc(100% / 6);
+}
+
+/* Overlay Canvas */
+#game-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ==========================================================================
+   Tiles & Scoops
+   ========================================================================== */
+
+.tile {
+    position: absolute;
+    width: calc(100% / 6);
+    height: calc(100% / 6);
+    left: calc(var(--col) * 100% / 6);
+    top: calc(var(--row) * 100% / 6);
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.22), 
+                left 0.25s cubic-bezier(0.25, 0.8, 0.25, 1.15), 
+                transform 0.2s ease, 
+                opacity 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-sizing: border-box;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 2;
+}
+
+.tile:active {
+    cursor: grabbing;
+}
+
+.tile-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 24%;
+    background: #ffffff;
+    border: 1px solid #f2ece4;
+    box-shadow: 0 3px 8px rgba(78, 62, 59, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+    position: relative;
+}
+
+/* Tile hover scale effects */
+.tile:hover .tile-inner {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-hover);
+    background: #fafafa;
+}
+
+/* SVG sizes & shadows */
+.tile svg {
+    width: 90%;
+    height: 90%;
+    filter: drop-shadow(0 2px 5px rgba(78, 62, 59, 0.08));
+    transition: transform 0.22s ease-in-out;
+}
+
+.tile:hover svg {
+    transform: scale(1.06) rotate(2deg);
+}
+
+/* Flavor specific hover borders (Soft Pastel Tones) */
+.tile[data-type="0"] .tile-inner { --glow-color: var(--pastel-strawberry); }
+.tile[data-type="1"] .tile-inner { --glow-color: var(--pastel-chocolate); }
+.tile[data-type="2"] .tile-inner { --glow-color: var(--pastel-orange); }
+.tile[data-type="3"] .tile-inner { --glow-color: var(--pastel-mint); }
+.tile[data-type="4"] .tile-inner { --glow-color: var(--pastel-blueberry); }
+.tile[data-type="5"] .tile-inner { --glow-color: var(--pastel-blue); }
+
+.tile:hover .tile-inner {
+    border-color: var(--glow-color);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Interactive States */
+.tile.selected {
+    z-index: 4;
+}
+
+.tile.selected .tile-inner {
+    transform: scale(1.14);
+    border-color: var(--glow-color);
+    box-shadow: 0 0 15px var(--glow-color);
+    background: #ffffff;
+    animation: bounce-pulse 1.2s infinite alternate ease-in-out;
+}
+
+.tile.selected svg {
+    filter: drop-shadow(0 0 4px var(--glow-color));
+}
+
+/* Match removal animations */
+.tile.matching {
+    z-index: 3;
+    pointer-events: none;
+    animation: pop-out 0.32s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tile.spawned {
+    animation: tile-spawn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+}
+
+/* Critical Moves Banner Alert */
+.moves-critical {
+    color: #df8a8a !important;
+    animation: soft-pulse 1s infinite alternate ease-in-out !important;
+}
+
+/* ==========================================================================
+   Pinterest overlays & modal panels
+   ========================================================================== */
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(250, 246, 240, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 36px;
+    border-radius: 28px;
+    border: 1px solid var(--parlor-border);
+    background: #ffffff;
+    box-shadow: 0 20px 45px rgba(78, 62, 59, 0.08);
+    max-width: 82%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.serif-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.text-rose { color: #df8a8a; }
+.text-sage { color: #8fa89b; }
+.text-cream { color: var(--text-cocoa); }
+
+.intro-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.score-summary-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.final-score-value {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 800;
+    color: #df8a8a;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+#level-clear-score {
+    color: #8fa89b;
+    font-weight: 800;
+}
+
+/* Beautiful Rounded Buttons */
+.parlor-btn {
+    background: linear-gradient(135deg, #df8a8a 0%, #d8a0a0 100%);
+    border: none;
+    border-radius: 24px;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(223, 138, 138, 0.25);
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    outline: none;
+}
+
+.parlor-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(223, 138, 138, 0.35);
+}
+
+.parlor-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.pop-glow {
+    animation: button-bounce 2s infinite alternate ease-in-out;
+}
+
+/* ==========================================================================
+   Cozy Parlor Footer Base decoration
+   ========================================================================== */
+
+.parlor-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.footer-stripes {
+    width: 100%;
+    height: 12px;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #f2ece4,
+        #f2ece4 10px,
+        #ffffff 10px,
+        #ffffff 20px
+    );
+    border-radius: 6px;
+    border: 1px solid var(--parlor-border);
+}
+
+.parlor-copyright {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Animations Keyframes
+   ========================================================================== */
+
+@keyframes text-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes soft-pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes bounce-pulse {
+    0% { transform: scale(1.14) rotate(0deg); }
+    100% { transform: scale(1.16) rotate(1.5deg); }
+}
+
+@keyframes button-bounce {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.03); box-shadow: 0 8px 18px rgba(223, 138, 138, 0.4); }
+}
+
+@keyframes pop-out {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    40% {
+        transform: scale(1.2) rotate(10deg);
+        filter: brightness(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.1) rotate(-30deg);
+        opacity: 0;
+    }
+}
+
+@keyframes tile-spawn {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

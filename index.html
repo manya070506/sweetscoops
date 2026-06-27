@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Scoops - Cozy Ice Cream Match-3 Parlor</title>
+    <meta name="description" content="A beautiful, cozy pastel ice cream Match-3 parlor game with drag-and-drop swapping, soft chimes, and satisfying particle bursts!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="parlor-container">
+        <!-- Parlor Header / Logo -->
+        <header class="parlor-header">
+            <h1 class="game-title">Sweet Scoops</h1>
+            <p class="game-subtitle">COZY MATCH-3 PARLOR</p>
+        </header>
+
+        <!-- Parlor Main Board Section -->
+        <main class="parlor-main">
+            <!-- Left Info Panel (Scores & Stats) -->
+            <div class="side-panel left-panel">
+                <div class="cozy-card stat-card" id="score-display">
+                    <span class="label">SCORE</span>
+                    <span class="value number-font" id="current-score">00000</span>
+                </div>
+                
+                <div class="cozy-card stat-card" id="high-score-display">
+                    <span class="label">HIGH SCORE</span>
+                    <span class="value number-font" id="high-score">00000</span>
+                </div>
+
+                <div class="cozy-card stat-card" id="combo-display">
+                    <span class="label">COMBO BONUS</span>
+                    <div class="combo-wrapper">
+                        <span class="value number-font" id="combo-multiplier">x1</span>
+                        <div class="combo-meter">
+                            <div class="combo-progress" id="combo-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center screen: Game Grid and overlays -->
+            <div class="board-wrapper">
+                <div class="board-frame-glow"></div>
+                <div class="game-screen">
+                    <div class="grid-container" id="grid-container">
+                        <!-- Dynamic grid cells go here -->
+                    </div>
+                    <canvas id="game-canvas"></canvas>
+                    
+                    <!-- Game Over Overlay -->
+                    <div class="overlay hidden" id="game-over-screen">
+                        <div class="overlay-content">
+                            <h2 class="serif-title text-rose">Parlor Closed</h2>
+                            <p class="score-summary-text">You ran out of moves! Final Score:</p>
+                            <p class="final-score-value"><span id="final-score" class="number-font">0</span></p>
+                            <button class="parlor-btn pop-glow" id="play-again-btn">SERVE AGAIN (PLAY AGAIN)</button>
+                        </div>
+                    </div>
+
+                    <!-- Level Complete Overlay -->
+                    <div class="overlay hidden" id="level-complete-screen">
+                        <div class="overlay-content">
+                            <h2 class="serif-title text-sage" id="level-clear-title">LEVEL 1 COMPLETE</h2>
+                            <p class="intro-desc" id="level-clear-desc">Fantastic! You cleared Level 1. Next level adds a new flavor and increases target score!</p>
+                            <p class="score-summary-text">Current Score: <span id="level-clear-score" class="number-font">0</span></p>
+                            <button class="parlor-btn pop-glow" id="next-level-btn">GO TO LEVEL 2</button>
+                        </div>
+                    </div>
+
+                    <!-- Intro Screen Overlay -->
+                    <div class="overlay hidden" id="intro-screen">
+                        <div class="overlay-content">
+                            <h2 class="serif-title text-cream">Sweet Scoops</h2>
+                            <p class="intro-desc">Drag pastel ice creams horizontally or vertically to swap. Match 3 or more of the same flavor to clear them and trigger confetti explosions!</p>
+                            <button class="parlor-btn pop-glow" id="start-game-btn">OPEN PARLOR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Info Panel (Controls & Targets) -->
+            <div class="side-panel right-panel">
+                <div class="cozy-card stat-card" id="moves-display">
+                    <span class="label">MOVES LEFT</span>
+                    <span class="value number-font count-highlight" id="moves-left">20</span>
+                </div>
+
+                <div class="cozy-card stat-card" id="target-display">
+                    <span class="label">TARGET SCORE</span>
+                    <span class="value number-font" id="target-score">01000</span>
+                </div>
+
+                <div class="controls-card cozy-card">
+                    <button class="icon-btn" id="audio-toggle" title="Toggle Sound" aria-label="Toggle Sound">
+                        <svg class="audio-on-icon" viewBox="0 0 24 24" width="22" height="22">
+                            <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.07,19.86 21,16.28 21,12C21,7.72 18.07,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                        </svg>
+                        <svg class="audio-off-icon hidden" viewBox="0 0 24 24" width="22" height="22">
+                            <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.44 14,18.7V20.77C15.38,20.44 16.63,19.79 17.7,18.9L20.73,21.93L22,20.66L4.27,3M19,12C19,12.9 18.84,13.77 18.55,14.58L20.12,16.15C20.67,14.9 21,13.5 21,12C21,7.72 18.07,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,11.23 16.17,10.53 15.65,10.05L18.17,12.57C18.38,12.39 18.5,12.2 18.5,12M14,7.97V9.18L15.34,10.52C15.44,10.23 15.5,9.9 15.5,9.5C15.5,8.4 14.89,7.46 14,7.97Z" />
+                        </svg>
+                    </button>
+                    
+                    <button class="icon-btn" id="restart-btn" title="Restart Game" aria-label="Restart Game">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
+                            <path fill="currentColor" d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Cozy Parlor Base Decoration -->
+        <footer class="parlor-footer">
+            <div class="footer-stripes"></div>
+            <p class="parlor-copyright">© 2026 COZY CANDY LABS. SERVING PASTEL HAPPINESS.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="confetti.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
